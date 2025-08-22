@@ -1,42 +1,204 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* App.css */
+
+/* Reset e tipografia */
+/* App.css */
+
+/* Reset e tipografia */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f5f7fa); /* Fundo suave */
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Navbar fixa */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffffcc; 
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  padding: 15px 0;
+}
+
+/* Estilo dos botões no menu com ícones */
+.nav li button {
+  background: none;
+  border: none;
+  color: #007BFF;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav li button span {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+  font-size: 1.2rem; /* tamanho uniforme do ícone */
+}
+
+/* Hover com animação leve no ícone e mudança de cor do texto */
+.nav li button:hover {
+  background-color: #007BFF;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav li button:hover span {
+  transform: translateY(-5px) rotate(-10deg); /* pulo leve e rotação sutil */
+  color: #fff; /* mantém a cor branca no hover */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav li button {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+
+/* Espaço para o conteúdo principal abaixo da navbar */
+div {
+  max-width: 960px;
+  margin: 120px auto 20px;
+  padding: 0 20px;
+}
+
+/* Conteúdo principal animado e integrado */
+/* Conteúdo principal animado com gradiente em movimento */
+.content {
+  background: linear-gradient(135deg, #ffffff55, #cfe9f7aa, #ffffff55);
+  padding: 50px;
+  min-height: 350px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(15px); /* efeito vidro */
+  animation: float 6s ease-in-out infinite, gradientShift 12s ease-in-out infinite;
+}
+
+/* Animação de leve flutuação */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Animação de mudança de gradiente */
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(135deg, #ffffff55, #cfe9f7aa, #ffffff55);
+  }
+  50% {
+    background: linear-gradient(135deg, #e0f7fa88, #f5f7fa88, #e0f7fa88);
+  }
+  100% {
+    background: linear-gradient(135deg, #ffffff55, #cfe9f7aa, #ffffff55);
+  }
+}
+
+
+/* Títulos e textos */
+.content h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.content p {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 600px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav li button {
+    display: block;
+    text-align: center;
+  }
+
+  div {
+    margin-top: 140px;
+  }
+}
+
+
+/* Resto do seu código CSS... */
+
+.content-box {
+  /* Mantém as propriedades existentes para o contêiner do botão */
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.bottom-left-message {
+  position: fixed;
+  bottom: 20px; /* Distância da parte inferior da tela */
+  left: 20px; /* Distância da parte esquerda da tela */
+  text-align: left; /* Alinha o texto à esquerda */
+  color: #333; /* Cor do texto para melhor visibilidade */
+  background: rgba(255, 255, 255, 0.8); /* Fundo semi-transparente para leitura */
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 900; /* Garante que fique acima de outros elementos, mas abaixo do pop-up */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Título e parágrafo dentro da nova classe */
+.bottom-left-message h1,
+.bottom-left-message p {
+  margin: 0;
+  padding: 0;
 }
 
-.card {
-  padding: 2em;
+/* Animação de fade */
+.fade-in {
+  opacity: 1;
+  transition: opacity 0.3s ease-in;
 }
 
-.read-the-docs {
-  color: #888;
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
 }
